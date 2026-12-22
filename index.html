@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Космический корабль «Орион»</title>
+<style>
+:root{--c:#3df2ff;--g:#39ff9c;--y:#ffd23d;--r:#ff4d6d;--dh:clamp(96px,22vh,170px);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#000;color:#d8ecff;font:15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.scn{position:fixed;inset:-50px;z-index:0;background:#01020a}
+.ly,.neb,.pl,.mn{position:absolute;display:block}
+.ly{inset:0;--w:200px;background-size:var(--w) var(--w);animation:dr 40s linear infinite}
+.ly.a{background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 90px,#cdf,transparent),radial-gradient(1px 1px at 170px 160px,#fff,transparent)}
+.ly.b{--w:310px;animation-duration:25s;background-image:radial-gradient(1.5px 1.5px at 60px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 220px 200px,#9ff,transparent),radial-gradient(1.5px 1.5px at 270px 40px,#fff,transparent)}
+.ly.c{--w:420px;animation-duration:14s;background-image:radial-gradient(2.2px 2.2px at 100px 120px,#fff,transparent),radial-gradient(2px 2px at 300px 260px,#ffd,transparent)}
+@keyframes dr{to{background-position:calc(var(--w)*-1) 0}}
+.neb{inset:0;background:radial-gradient(ellipse at 18% 60%,#7a2cff55,transparent 55%),radial-gradient(ellipse at 85% 28%,#ff3d9a3a,transparent 50%)}
+.pl{right:14%;top:22%;width:clamp(90px,20vw,190px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,#8fdcff,#2a5db0 45%,#0b1b45 80%);box-shadow:inset -20px -12px 36px #000c,0 0 40px #3df2ff44;animation:fl 9s ease-in-out infinite alternate}
+.mn{right:38%;top:34%;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ddd,#667 60%,#223);animation:fl 7s ease-in-out infinite alternate-reverse}
+@keyframes fl{to{transform:translateY(12px)}}
+.gl{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 55%,#000b 100%),linear-gradient(115deg,#ffffff14,transparent 22%,transparent 72%,#ffffff0a)}
+#cp{position:fixed;inset:0;z-index:2;pointer-events:none}
+#cp i{position:absolute;display:block}
+.tb{top:0;left:0;right:0;height:6vh;background:linear-gradient(#070b1c,#18224a);clip-path:polygon(0 0,100% 0,93% 100%,7% 100%)}
+.p1,.p2{top:0;bottom:calc(var(--dh) - 10px);width:7vw;background:linear-gradient(90deg,#070b1c,#1a2447)}
+.p1{left:0;clip-path:polygon(0 0,100% 0,40% 100%,0 100%)}.p2{right:0;transform:scaleX(-1);clip-path:polygon(0 0,100% 0,40% 100%,0 100%)}
+.s1,.s2{top:5vh;bottom:calc(var(--dh) + 2vh);width:7px;background:linear-gradient(#18224a,#0d1431);left:34%;transform:skewX(3deg)}.s2{left:auto;right:34%;transform:skewX(-3deg)}
+.dsh{position:absolute;left:0;right:0;bottom:0;height:var(--dh);background:linear-gradient(#1a2652,#080d1f 60%);clip-path:polygon(0 16%,18% 7%,50% 0,82% 7%,100% 16%,100% 100%,0 100%)}
+.dsh::before{content:"";position:absolute;left:30%;right:30%;top:7%;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,#39ff9c 0 6px,transparent 6px 14px);animation:tw 1.5s infinite alternate}
+@keyframes tw{from{opacity:.3}to{opacity:1}}
+.mods{position:absolute;left:5vw;right:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);display:grid;grid-template-columns:repeat(6,1fr);gap:6px;pointer-events:auto}
+.m{--s:var(--g);text-align:center;font-size:clamp(9px,2.4vw,12px);cursor:pointer}.m.warn{--s:var(--y)}.m.bad{--s:var(--r)}
+.pt{position:relative;margin:0 auto 3px;width:clamp(38px,11vw,62px);aspect-ratio:1;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--s) 60%,transparent);background:#0a1330d9;display:grid;place-items:center;box-shadow:0 0 12px color-mix(in srgb,var(--s) 45%,transparent)}
+.m.bad .pt{animation:bl .8s infinite}
+@keyframes bl{50%{background:#ff4d6d55}}
+.pt svg{width:68%;height:68%;fill:none;stroke:var(--s);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px var(--s))}
+.pt u{position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--s);box-shadow:0 0 7px var(--s);animation:pl 1.6s infinite}
+@keyframes pl{50%{transform:scale(1.5);opacity:.5}}
+.m b{font-weight:600;opacity:.85}
+.btn{border:1px solid var(--g);background:#39ff9c26;color:#e8fff3;border-radius:12px;padding:9px 18px;font:700 15px inherit;font-family:inherit;cursor:pointer;min-height:42px}
+.btn:active{background:#39ff9c55}
+/* ассистент */
+.holo{display:none;position:fixed;left:8px;right:8px;bottom:calc(var(--dh) - 14px);z-index:6;align-items:flex-end;gap:6px;pointer-events:none}
+.holo.on{display:flex;animation:hin .5s}
+@keyframes hin{from{opacity:0;transform:translateY(20px) scale(.85)}}
+.hf{position:relative;width:clamp(70px,18vw,100px);aspect-ratio:96/124;flex:none;filter:drop-shadow(0 0 8px #3df2ff);animation:hb 3s ease-in-out infinite alternate}
+.hf svg{width:100%;height:100%}
+@keyframes hb{to{transform:translateY(-6px)}}
+.hf::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#050a1c66 3px 4px);animation:fk 2.2s steps(2) infinite}
+@keyframes fk{50%{opacity:.4}}
+.hb{pointer-events:auto;flex:1;max-width:440px;margin-bottom:26px;background:#06142fe6;border:1px solid var(--c);border-radius:16px 16px 16px 3px;padding:9px 12px;box-shadow:0 0 16px #3df2ff66;backdrop-filter:blur(6px)}
+.rr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.role{display:inline-block;background:#3df2ff26;border:1px solid #3df2ff66;border-radius:20px;padding:1px 10px;font-size:12px}
+#hTxt{margin:6px 0;font-size:15px;white-space:pre-line}
+.bar{height:7px;border-radius:5px;background:#ffffff18;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;transition:width .9s linear}
+small{font-size:11px;opacity:.7}
+/* остров */
+#isl{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:30;background:#000;border:1px solid #3df2ff55;border-radius:22px;width:min(94vw,300px);height:38px;overflow:hidden;cursor:pointer;box-shadow:0 0 18px #3df2ff33;transition:width .45s cubic-bezier(.2,1.2,.3,1),height .45s cubic-bezier(.2,1.2,.3,1),border-radius .4s,box-shadow .3s,border-color .3s}
+#isl.al{width:min(94vw,380px);height:44px}
+#isl.ex{width:min(94vw,390px);height:236px;border-radius:30px}
+#isl.al.bad{border-color:var(--r);box-shadow:0 0 22px #ff4d6d99}#isl.al.warn{border-color:var(--y);box-shadow:0 0 22px #ffd23d77}#isl.al.ok{border-color:var(--g);box-shadow:0 0 22px #39ff9c77}
+#isl .ic,#isl .ia,#isl .ix{position:absolute;inset:0;padding:0 14px;display:flex;align-items:center;gap:7px;transition:opacity .25s;font-size:12px}
+#isl .ia,#isl .ix{opacity:0;pointer-events:none}
+#isl .ia{font-size:13px;white-space:nowrap}#isl .ia::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;flex:none;animation:pl 1.2s infinite}
+#isl .ia span{overflow:hidden;text-overflow:ellipsis}
+#isl.al .ic,#isl.ex .ic{opacity:0}#isl.al .ia{opacity:1}#isl.ex .ix{opacity:1;pointer-events:auto}
+#isl.al.bad .ia{color:#ff8fa3}#isl.al.warn .ia{color:#ffe27a}#isl.al.ok .ia{color:#7dffc0}
+#isl .ix{flex-direction:column;align-items:stretch;justify-content:center;padding:12px 16px;gap:9px}
+#isl small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.r4{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}.r4 b{font-size:18px}
+.rw{display:flex;align-items:center;gap:10px}.rw small{width:84px;flex:none}.rw .bar,.rw .seg{flex:1;margin:0}
+.seg{display:flex;gap:4px}.seg i{flex:1;height:11px;border-radius:3px;background:#ffffff1c}.seg i.on{background:var(--g);box-shadow:0 0 8px var(--g)}
+.seg.mini{width:40px;flex:none;gap:2px}.seg.mini i{height:8px}
+.si{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linejoin:round;flex:none}
+.mb{width:22px;height:6px;border-radius:3px;background:#ffffff22;overflow:hidden;flex:none}.mb i{display:block;height:100%;background:var(--c);transition:width .9s linear}.mb i#cE{background:var(--y)}
+.lk{display:flex;justify-content:space-between;font-size:12px;opacity:.85}.lk span{text-decoration:underline;text-decoration-color:#3df2ff66;text-underline-offset:3px}
+.shake{animation:sk .35s}@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style></head><body>
+<div class="scn" id="sc"><i class="ly a"></i><i class="ly b"></i><i class="ly c"></i><i class="neb"></i><i class="pl"></i><i class="mn"></i></div>
+<div class="gl"></div>
+<div id="cp"><i class="tb"></i><i class="p1"></i><i class="p2"></i><i class="s1"></i><i class="s2"></i><div class="dsh"></div><div class="mods" id="mods"></div></div>
+
+<div id="isl"><div class="ic"><span>Смена <b id="cS">1</b></span><svg class="si" style="color:var(--g)" viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/></svg><div class="seg mini" id="cI"></div><b id="cT">0:00</b><svg class="si" style="color:var(--c)" viewBox="0 0 48 48"><path d="M24 6c8 10 12 16 12 23a12 12 0 0 1-24 0c0-7 4-13 12-23z"/></svg><span class="mb"><i id="cO"></i></span><svg class="si" style="color:var(--y)" viewBox="0 0 48 48"><path d="M27 4L11 27h12l-2 17 16-24H25z"/></svg><span class="mb"><i id="cE"></i></span></div>
+<div class="ia"><span id="iA"></span></div>
+<div class="ix"><div class="r4"><div><small>Смена</small><b id="hS">1</b></div><div><small>Время</small><b id="hT">0:00</b></div><div><small>Событие №</small><b id="hN">0</b></div><div><small>Лучший</small><b id="hB">0</b></div></div>
+<div class="rw"><small>Целостность</small><div class="seg" id="hI"></div></div>
+<div class="rw"><small>Кислород</small><div class="bar"><i id="hO" style="background:var(--c)"></i></div></div>
+<div class="rw"><small>Энергия</small><div class="bar"><i id="hE" style="background:var(--y)"></i></div></div>
+<div class="lk"><span id="tSw">Покачивание: вкл</span><span id="tVo">Голос: вкл</span><span id="tRs">Сбросить прогресс</span></div></div></div>
+
+<div class="holo" id="holo"><div class="hf"><svg viewBox="0 0 100 130"><defs><linearGradient id="hg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3df2ff" stop-opacity=".55"/><stop offset="1" stop-color="#3df2ff" stop-opacity="0"/></linearGradient></defs><path d="M30 122h40l18-66H12z" fill="url(#hg)"/><g fill="#3df2ff22" stroke="#3df2ff" stroke-width="2" stroke-linejoin="round"><path d="M24 78q0-20 26-20t26 20z"/><rect x="34" y="20" width="32" height="30" rx="12"/><path d="M50 20V10"/><ellipse cx="50" cy="120" rx="28" ry="6" fill="none"/></g><rect x="39" y="30" width="22" height="9" rx="4.5" fill="#ff3df2"/><circle cx="50" cy="8" r="3.5" fill="#ff3df2"/><path d="M42 68h16" stroke="#ff3df2" stroke-width="2.5"/></svg></div>
+<div class="hb"><div class="rr"><span class="role" id="hRole"></span><small id="hTm"></small></div><div id="hTxt"></div><div class="bar" id="hBw"><i id="hBar" style="background:var(--g)"></i></div><div class="rr"><small id="hMore"></small><button class="btn" id="hBtn">Готово</button></div></div></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var SHIFT=150,IN=4;
+var ICON={
+reactor:'<circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="18"/><path d="M24 2v6M24 40v6M2 24h6M40 24h6M9 9l4 4M35 35l4 4M39 9l-4 4M13 35l-4 4"/>',
+life:'<rect x="15" y="12" width="18" height="32" rx="9"/><path d="M20 12V7h8v5M15 26h18"/>',
+comms:'<path d="M24 22v22M16 44h16M13 14a15 15 0 0 1 22 0M18 19a8 8 0 0 1 12 0"/><circle cx="24" cy="23" r="2"/>',
+nav:'<circle cx="24" cy="24" r="19"/><path d="M24 9l6 15-6 15-6-15z"/>',
+airlock:'<rect x="11" y="5" width="26" height="38" rx="3"/><circle cx="24" cy="24" r="7"/><path d="M24 17v14M17 24h14"/>',
+science:'<path d="M19 5h10M21 5v14L9 40a3 3 0 0 0 3 4h24a3 3 0 0 0 3-4L27 19V5M14 32h20"/>'};
+var MODS=[
+{k:"reactor",n:"Реактор",s:"Реактор",f:"температура растёт",r:"Инженер"},{k:"life",n:"Жизнеобеспечение",s:"Воздух",f:"падает давление воздуха",r:"Инженер"},
+{k:"comms",n:"Связь",s:"Связь",f:"сигнал потерян",r:"Связист"},{k:"nav",n:"Навигация",s:"Курс",f:"сбился курс",r:"Командир"},
+{k:"airlock",n:"Шлюз",s:"Шлюз",f:"разгерметизация",r:"Командир"},{k:"science",n:"Научный отсек",s:"Наука",f:"сбой в лаборатории",r:"Научный сотрудник"}];
+var TASKS=[["Инженер","Проверка реактора"],["Командир","Проверка шлюза"],["Научный сотрудник","Сбор образца"],["Связист","Настройка антенны"],["Весь экипаж","Проверка системы жизнеобеспечения"],["Командир","Навигация: сверка курса"],["Весь экипаж","Медицинский отсек: осмотр"],["Весь экипаж","Кухня: пополнение запасов"],["Инженер","Ремонт: сборка узла"],["Связист","Приём сигнала"],["Командир","Обход корабля"],["Инженер","Калибровка солнечных панелей"],["Связист","Проверка радиомаяка"],["Командир","Перекличка экипажа"],["Инженер","Проверка энергосети"],["Весь экипаж","Уборка отсека"]];
+var SCI=["Сбор образца","Анализ пробы","Наблюдение за звёздами","Эксперимент в невесомости"];
+var PR=["Отличная работа, экипаж!","Так держать!","Корабль в надёжных руках!","Чётко и быстро!","Молодцы, команда!"];
+var S={shift:1,best:0,total:0},G,VO=true;
+try{var sv=JSON.parse(localStorage.getItem("orion"));if(sv)S=sv}catch(e){}
+function save(){try{localStorage.setItem("orion",JSON.stringify(S))}catch(e){}}
+function z(){return{ev:0,fl:0,tk:0,rt:[],lost:0}}
+function newRun(){G={mode:"start",msg:null,msgId:0,cid:0,integ:IN,o2:100,en:100,ev:[],evN:0,t:0,next:4,run:false,st:z(),tot:z()}}
+/* звук */
+var AC;function au(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=="suspended")AC.resume()}catch(e){}}
+function bp(f,d,t,v,w){if(!AC)return;try{var o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+(w||0);o.type=t||"sine";o.frequency.value=f;g.gain.setValueAtTime(v||.08,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
+var SND={click:function(){bp(720,.05,"square",.04)},alarm:function(){bp(880,.12,"square",.05);bp(880,.12,"square",.05,.2)},ok:function(){bp(520,.12,"triangle");bp(780,.22,"triangle",.08,.12)},fail:function(){bp(300,.25,"sawtooth",.06);bp(200,.35,"sawtooth",.06,.22)},holo:function(){bp(1200,.08,"sine",.05);bp(1600,.12,"sine",.05,.09)}};
+function vib(){try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}}
+document.addEventListener("pointerdown",au);
+function say(t){if(!VO)return;try{var u=new SpeechSynthesisUtterance(t);u.lang="ru-RU";u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function fmt(s){return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+/* остров */
+var iT;function isl(t,k){var e=$("isl");if(e.classList.contains("ex"))return;$("iA").textContent=t;e.className="al "+(k||"");clearTimeout(iT);iT=setTimeout(function(){if(!e.classList.contains("ex"))e.className=""},3500)}
+function log(t,k){isl(t,k)}
+$("isl").onclick=function(e){if(e.target.closest(".lk"))return;SND.click();clearTimeout(iT);this.className=this.classList.contains("ex")?"":"ex"};
+document.addEventListener("click",function(e){if(!e.target.closest("#isl"))$("isl").classList.remove("ex")});
+/* модули */
+$("mods").innerHTML=MODS.map(function(m){return '<div class="m" id="m_'+m.k+'" data-m="'+m.k+'"><div class="pt"><svg viewBox="0 0 48 48">'+ICON[m.k]+'</svg><u></u></div><b>'+m.s+'</b></div>'}).join("");
+$("hI").innerHTML=$("cI").innerHTML="<i></i><i></i><i></i><i></i>";
+function evOf(k){return G.ev.filter(function(e){return e.mod==k})[0]}
+$("mods").onclick=function(ev){var d=ev.target.closest("[data-m]");if(!d)return;SND.click();var m=MODS.filter(function(x){return x.k==d.dataset.m})[0],e=evOf(m.k);
+ isl(m.n+": "+(!e?"всё в норме":e.type=="fault"?"авария, "+m.f:e.type=="eva"?"ждёт выхода в космос":"ждёт эксперимента"),!e?"ok":e.type=="fault"?"bad":"warn")};
+/* облако ассистента */
+function desc(t){var m=MODS.filter(function(x){return x.k==t.mod})[0];
+ if(t.type=="fault")return{role:m.r,txt:"Авария: "+m.n+" — "+m.f+". Почините и нажмите «Готово».",say:m.r+". Авария. "+m.n+": "+m.f+"."};
+ if(t.type=="eva")return{role:"Весь экипаж",txt:"Выход в космос! Выполните задание за отведённое время и нажмите «Готово».",say:"Внимание! Выход в космос!"};
+ return{role:t.role,txt:t.title+".",say:t.role+". "+t.title+"."}}
+function cloud(){var h=$("holo"),o,key,t=null;
+ if(G.mode=="play"){t=G.ev[0];if(!t){h.classList.remove("on");G.cid=0;return}o=desc(t);key="e"+t.id;o.btn="Готово"}
+ else{o=G.msg;key=G.mode+G.msgId}
+ if(!o){h.classList.remove("on");return}
+ if(G.cid!=key){G.cid=key;$("hRole").textContent=o.role;$("hTxt").textContent=o.txt;$("hBtn").textContent=o.btn;SND.holo();say(o.say||o.txt)}
+ $("hTm").textContent=t?Math.ceil(t.t)+" с":"";$("hBw").style.display=t?"block":"none";$("hBar").style.width=t?100*t.t/t.max+"%":"0";
+ $("hMore").textContent=t&&G.ev.length>1?"Ещё событий: "+(G.ev.length-1):"";h.classList.add("on")}
+$("hBtn").onclick=function(){SND.click();if(G.mode=="play"){var t=G.ev[0];if(t)finish(t)}else if(G.msg&&G.msg.fn)G.msg.fn()};
+function finish(t){var m="Задание выполнено";if(t.type=="fault")m=MODS.filter(function(x){return x.k==t.mod})[0].n+" отремонтирован(а)";
+ if(t.type=="eva"){var f=G.ev.filter(function(x){return x.type=="fault"})[0];if(f)ok(f,"Модуль починен в открытом космосе");else{G.o2=Math.min(100,G.o2+20);G.en=Math.min(100,G.en+20)}m="Выход завершён"}
+ ok(t,m)}
+function render(){
+ $("hS").textContent=S.shift;$("hT").textContent=fmt(G.t);$("hN").textContent=G.evN;$("hB").textContent=S.best+" смен";
+ ["hI","cI"].forEach(function(d){[].forEach.call($(d).children,function(e,i){e.className=i<G.integ?"on":""})});
+ $("cS").textContent=S.shift;$("cT").textContent=fmt(G.t);$("cO").style.width=G.o2+"%";$("cE").style.width=G.en+"%";
+ $("hO").style.width=G.o2+"%";$("hE").style.width=G.en+"%";
+ MODS.forEach(function(m){var e=evOf(m.k);$("m_"+m.k).className="m "+(!e?"ok":e.type=="fault"?"bad":"warn")});
+ cloud()}
+/* события */
+function spawn(){
+ var d=S.shift-1,rc=Math.max(10,30-1.5*d),free=MODS.filter(function(m){return !evOf(m.k)}),o=[];
+ if(G.ev.length>=Math.min(3,1+Math.floor(d/3))||!free.length)return;
+ var has=function(){return G.ev.some(function(e){return e.type=="task"||e.type=="sci"})};
+ var fm=free.filter(function(m){return m.k!="airlock"&&m.k!="science"});
+ if(fm.length)o.push("fault","fault");
+ if(!has())o.push("task","task");
+ if(S.shift>1&&free.some(function(m){return m.k=="airlock"}))o.push("eva");
+ if(!has()&&free.some(function(m){return m.k=="science"}))o.push("sci");
+ if(!o.length)return;
+ var ty=o[Math.floor(Math.random()*o.length)],e={id:++G.evN,type:ty,max:rc,t:rc},r=function(a){return a[Math.floor(Math.random()*a.length)]};
+ G.st.ev++;G.tot.ev++;
+ if(ty=="fault"){var m=r(fm);e.mod=m.k;G.st.fl++;G.tot.fl++;log("Авария: "+m.n+" — "+m.f,"bad")}
+ else if(ty=="task"){var k=r(TASKS);e.role=k[0];e.title=k[1];log("Задание: "+k[0]+" — "+k[1],"warn")}
+ else if(ty=="sci"){e.mod="science";e.role="Научный сотрудник";e.title="Научный эксперимент: "+r(SCI);log(e.title,"warn")}
+ else{e.mod="airlock";e.max=e.t=20;log("Шлюз: выход в космос!","bad")}
+ if(ty=="fault"||ty=="eva"){SND.alarm();vib()}
+ G.ev.push(e)}
+function drop(e){G.ev=G.ev.filter(function(x){return x!=e})}
+function ok(e,msg){drop(e);G.st.rt.push(e.max-e.t);if(e.type=="task"||e.type=="sci"){G.st.tk++;G.tot.tk++}
+ G.o2=Math.min(100,G.o2+5);G.en=Math.min(100,G.en+5);log(msg+". "+PR[Math.floor(Math.random()*PR.length)],"ok");SND.ok();render()}
+function seg(n){G.integ-=n;G.st.lost+=n;G.tot.lost+=n;SND.fail();vib();document.body.classList.remove("shake");void document.body.offsetWidth;document.body.classList.add("shake");if(G.integ<=0){G.integ=0;lost()}}
+function expire(e){drop(e);
+ if(e.type=="fault"||e.type=="eva"){log("Не успели: "+(e.type=="eva"?"выход в космос":MODS.filter(function(m){return m.k==e.mod})[0].n)+" — потеряна целостность","bad");seg(1)}
+ else if(e.type=="task"){log("Задание не выполнено — упал кислород","bad");G.o2=Math.max(0,G.o2-25);SND.fail()}
+ else{log("Эксперимент сорван — упала энергия","bad");G.en=Math.max(0,G.en-25);SND.fail()}}
+function tick(){
+ if(!G.run)return;G.t++;
+ G.ev.slice().forEach(function(e){e.t-=1;if(e.t<=0)expire(e)});
+ if(!G.run)return;
+ var lb=evOf("life"),rb=evOf("reactor");lb=lb&&lb.type=="fault";rb=rb&&rb.type=="fault";
+ G.o2=lb?G.o2-3:Math.min(100,G.o2+.6);G.en=rb?G.en-3:Math.min(100,G.en+.6);
+ if(G.o2<=0){G.o2=40;log("Кислород на нуле!","bad");seg(1)}
+ if(G.run&&G.en<=0){G.en=40;log("Энергия на нуле!","bad");seg(1)}
+ if(!G.run)return;
+ if(--G.next<=0){spawn();G.next=Math.max(5,20-1.5*(S.shift-1))*(.7+Math.random()*.6)}
+ if(G.t>=SHIFT){endShift();return}
+ render()}
+setInterval(tick,1000);
+/* смены и сообщения ассистента */
+function stx(s){var a=s.rt.length?Math.round(s.rt.reduce(function(x,y){return x+y},0)/s.rt.length*10)/10:0;return"Событий: "+s.ev+"\nАварий: "+s.fl+"\nЗаданий выполнено: "+s.tk+"\nСреднее время реакции: "+a+" с\nПотеряно сегментов: "+s.lost}
+function msg(mode,txt,btn,fn,sy){G.mode=mode;G.run=false;G.msgId++;G.msg={role:"Ассистент ОРИ",txt:txt,btn:btn,fn:fn,say:sy};render()}
+function begin(){msg("start",S.shift==1?"Добро пожаловать на борт «Орион»! Распределите роли: Командир, Инженер, Научный сотрудник, Связист. Играете один — все роли ваши. Смена 1. Продержитесь как можно дольше!":"Продолжаем службу. Смена "+S.shift+". Сложность растёт!","Поехали",startShift,S.shift==1?"Добро пожаловать на борт Орион! Распределите роли и продержитесь как можно дольше.":"Продолжаем службу. Смена "+S.shift)}
+function startShift(){swReq();G.mode="play";G.run=true;G.msg=null;log("Смена "+S.shift+" началась","ok");render()}
+function endShift(){S.best=Math.max(S.best,S.shift);S.total+=G.st.ev;save();SND.ok();G.ev=[];
+ msg("report","Смена "+S.shift+" завершена!\n"+stx(G.st),"Следующая смена",function(){S.shift++;save();G.st=z();G.t=0;G.integ=Math.min(IN,G.integ+1);G.o2=G.en=100;G.next=4;startShift()},"Смена завершена. Отличная работа!")}
+function lost(){SND.fail();save();G.ev=[];msg("lost","Корабль потерян!\nСмен пройдено: "+(S.shift-1)+"\n"+stx(G.tot)+"\nЛучший результат: "+S.best+" смен","Начать заново",function(){S.shift=1;save();newRun();begin()},"Корабль потерян. Но бесконечность продолжается!")}
+/* настройки в острове */
+var rT;$("tRs").onclick=function(){var b=this;if(rT){clearTimeout(rT);rT=0;S={shift:1,best:0,total:0};save();newRun();b.textContent="Сбросить прогресс";begin();return}
+ b.textContent="Нажмите ещё раз";rT=setTimeout(function(){rT=0;b.textContent="Сбросить прогресс"},3000)};
+$("tVo").onclick=function(){VO=!VO;this.textContent="Голос: "+(VO?"вкл":"выкл");if(!VO)try{speechSynthesis.cancel()}catch(e){}};
+/* покачивание */
+var SW={on:true,sen:false,gx:0,gy:0,x:0,y:0},swAsk=false;
+$("tSw").onclick=function(){SW.on=!SW.on;this.textContent="Покачивание: "+(SW.on?"вкл":"выкл");if(SW.on)swReq();else["sc","cp","holo"].forEach(function(i){$(i).style.translate="";$(i).style.rotate="";$(i).style.scale=""})};
+function cl(v){return Math.max(-1,Math.min(1,v))}
+function ori(e){if(e.gamma==null)return;SW.sen=true;SW.gx=cl(e.gamma/25);SW.gy=cl(((e.beta||0)-40)/25)}
+function swReq(){if(swAsk||!SW.on)return;swAsk=true;try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){DeviceOrientationEvent.requestPermission().then(function(r){if(r=="granted")addEventListener("deviceorientation",ori)}).catch(function(){})}else addEventListener("deviceorientation",ori)}catch(e){}}
+function lp(t){if(SW.on){var tx=SW.sen?SW.gx:Math.sin(t/1900)*.8,ty=SW.sen?SW.gy:Math.cos(t/2600)*.5;SW.x+=(tx-SW.x)*.07;SW.y+=(ty-SW.y)*.07;
+ $("sc").style.translate=(-SW.x*30)+"px "+(-SW.y*18)+"px";var c=$("cp");c.style.scale="1.03";c.style.rotate=(SW.x*.9)+"deg";c.style.translate=(SW.x*8)+"px "+(SW.y*6)+"px";$("holo").style.translate=(-SW.x*8)+"px "+(-SW.y*6)+"px"}
+ requestAnimationFrame(lp)}
+requestAnimationFrame(lp);
+if(!(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission))swReq();
+newRun();begin();
+</script></body></html>
